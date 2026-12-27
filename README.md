@@ -71,7 +71,7 @@ Each stage writes its own file, so any step can be inspected independently rathe
 
 **Sensitive labels are renamed and amounts scaled in the source workbooks**, by hand, before any processing. The published figures show real proportions and trends, not real euros.
 
-## 🗂️ Account Mapping
+## 📑 Account Mapping
 
 The manual translation layer, 128 rows, one per original Spanish account per company.
 
