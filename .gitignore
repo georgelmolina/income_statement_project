@@ -1,0 +1,9 @@
+# Real scaling factor, never published
+scaling_factor.txt
+
+# Raw accounting exports and intermediate output
+input/
+output/step1_merged.csv
+
+# Power BI file: it carries the data it was built on
+*.pbix
