@@ -11,7 +11,21 @@
 ![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811)
 ![Claude](https://img.shields.io/badge/Claude-pipeline_code-D97757?logo=anthropic&logoColor=white)
 
-[Overview](#-overview) · [Dashboard Video](#-dashboard-video-preview) · [Pipeline](#-pipeline) · [Account Mapping](#-account_mappingcsv) · [Output Schema](#-output-schema) · [Built in Checks](#-built-in-checks) · [Money Handling](#-money-handling) · [Key Decisions](#-key-decisions) · [Classification](#-classification-by-account-code-never-by-name-category-or-sign) · [Power BI model](#-the-power-bi-model) · [Setup & Run](#-setup--run) · [Limitations](#-limitations--next-steps) · [Repo Contents](#-repo-contents)
+<p align="center">
+  <a href="#-overview">Overview</a> ·
+  <a href="#-dashboard-video-preview">Dashboard Video Preview</a> ·
+  <a href="#-pipeline">Pipeline</a> ·
+  <a href="#-account_mappingcsv">Account Mapping</a> ·
+  <a href="#-output-schema">Output Schema</a> ·
+  <a href="#-built-in-checks">Built in Checks</a> ·
+  <a href="#-money-handling">Money Handling</a> ·
+  <a href="#-key-decisions">Key Decisions</a> ·
+  <a href="#-classification-by-account-code-never-by-name-category-or-sign">Classification</a> ·
+  <a href="#-the-power-bi-model">Power BI model</a> ·
+  <a href="#-setup--run">Setup &amp; Run</a> ·
+  <a href="#-limitations--next-steps">Limitations</a> ·
+  <a href="#-repo-contents">Repo Contents</a>
+</p>
 
 
 | Net turnover | Companies | Accounts | P&L categories | Rows | Period |
