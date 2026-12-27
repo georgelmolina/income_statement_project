@@ -156,6 +156,8 @@ Star schema: a fact table of account × month × company, an account dimension, 
 
 **Validation.** Total incomes minus total expenses equals net income, to the euro: €16.01M − €13.24M = €2.77M. Line percentages were checked against the original printed SAGE statement.
 
+![Star schema of the Power BI model](dashboard/schema_model_screenshot.png)
+
 ## 🚀 Setup & Run
 
 ```bash
