@@ -20,8 +20,6 @@
 
 </div>
 
----
-
 ## 📌 Overview
 
 Four SAGE exports, one per company and year, where a **five level hierarchy lives inside a single description column**. The pipeline keeps only leaf account rows, recalculates every total instead of trusting the printed ones, reshapes twelve month columns into one row per account per month, merges the four files, translates account and category names to English, and loads the result into a Power BI star schema with EBITDA, EBIT and Net Income as explicit measures.
