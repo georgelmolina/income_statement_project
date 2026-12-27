@@ -15,7 +15,7 @@
   <a href="#-overview">Overview</a> ·
   <a href="#-dashboard-video-preview">Dashboard Video Preview</a> ·
   <a href="#-pipeline">Pipeline</a> ·
-  <a href="#-account_mapping">Account Mapping</a> ·
+  <a href="#-account-mapping">Account Mapping</a> ·
   <a href="#-output-schema">Output Schema</a> ·
   <a href="#-built-in-checks">Built in Checks</a> ·
   <a href="#-money-handling">Money Handling</a> ·
