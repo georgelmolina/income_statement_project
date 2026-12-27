@@ -4,13 +4,7 @@
 
 ### Python cleaning pipeline and Power BI P&L model for a two company group
 
-![Python](https://img.shields.io/badge/Python-pandas-3776AB)
-![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811)
-![Excel](https://img.shields.io/badge/Excel-data_prep-217346)
-![SAGE](https://img.shields.io/badge/SAGE-source-00D639)
-![VS Code](https://img.shields.io/badge/VS_Code-editor-007ACC)
-![Copilot](https://img.shields.io/badge/Copilot-code_assist-000000)
-![Claude](https://img.shields.io/badge/Claude-pipeline_code-D97757)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-data_prep-217346?logo=microsoftexcel&logoColor=white) ![SAGE](https://img.shields.io/badge/SAGE-source-00D639) ![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811) ![Claude](https://img.shields.io/badge/Claude-pipeline_code-D97757?logo=anthropic&logoColor=white)
 
 | Net turnover | Companies | Accounts | P&L categories | Rows | Period |
 |:-:|:-:|:-:|:-:|:-:|:-:|
