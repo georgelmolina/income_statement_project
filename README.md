@@ -4,13 +4,19 @@
 
 ### Python cleaning pipeline and Power BI P&L model for a two company group
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-data_prep-217346?logo=microsoftexcel&logoColor=white) ![SAGE](https://img.shields.io/badge/SAGE-source-00D639) ![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811) ![Claude](https://img.shields.io/badge/Claude-pipeline_code-D97757?logo=anthropic&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-3.0-150458?logo=pandas&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-data_prep-217346?logo=microsoftexcel&logoColor=white)
+![SAGE](https://img.shields.io/badge/SAGE-source-00D639)
+![Power BI](https://img.shields.io/badge/Power_BI-DAX-F2C811)
+![Claude](https://img.shields.io/badge/Claude-pipeline_code-D97757?logo=anthropic&logoColor=white)
+
+[Overview](#-overview) · [Dashboard Video](#-dashboard-video-preview) · [Pipeline](#-pipeline) · [Account Mapping](#-account_mappingcsv) · [Output Schema](#-output-schema) · [Built in Checks](#-built-in-checks) · [Money Handling](#-money-handling) · [Key Decisions](#-key-decisions) · [Classification](#-classification-by-account-code-never-by-name-category-or-sign) · [Power BI model](#-the-power-bi-model) · [Setup & Run](#-setup--run) · [Limitations](#-limitations--next-steps) · [Repo Contents](#-repo-contents)
+
 
 | Net turnover | Companies | Accounts | P&L categories | Rows | Period |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | **€15.3M** | **2** | **93** | **14** | **2,700** | **2024–2025** |
-
-[Overview](#-overview) · [Dashboard Video](#-dashboard-video-preview) · [Pipeline](#-pipeline) · [Account Mapping](#-account_mappingcsv) · [Output Schema](#-output-schema) · [Built in Checks](#-built-in-checks) · [Money Handling](#-money-handling) · [Key Decisions](#-key-decisions) · [Classification](#-classification-by-account-code-never-by-name-category-or-sign) · [Power BI model](#-the-power-bi-model) · [Setup & Run](#-setup--run) · [Limitations](#-limitations--next-steps) · [Repo Contents](#-repo-contents)
 
 </div>
 
