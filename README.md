@@ -26,6 +26,20 @@ Four SAGE exports, one per company and year, where a **five level hierarchy live
 
 **Stack:** Python 3.11+, pandas, openpyxl, Power BI (DAX, Power Query). Source system: SAGE.
 
+## 🎬 Dashboard Video Preview
+
+**Expenses Vs Turnover page**
+
+https://github.com/user-attachments/assets/d79d0b69-207d-4692-b928-7c93031ed1e4
+
+**Expenses page**
+
+https://github.com/user-attachments/assets/52cab251-4559-4063-9bcc-d8e3bb447bbc
+
+**Incomes page**
+
+https://github.com/user-attachments/assets/d661c540-5dc9-4fa9-a235-d3cb521d3edd
+
 ## 🔄 Pipeline
 
 ```mermaid
@@ -42,20 +56,6 @@ Each stage writes its own file, so any step can be inspected independently rathe
 **Row classification by regex, not by indentation.** One P&L category carries an extra sub level that shifts the indentation of every row beneath it, so counting leading spaces misclassifies rows. Rows are identified by their content instead, for example `^\d{9}\s` for an account line. Subtotals A to D, category and group headers, and the `Totales` column are all dropped, so every total in the model is recomputed from the detail.
 
 **Sensitive labels are renamed and amounts scaled in the source workbooks**, by hand, before any processing. The published figures show real proportions and trends, not real euros.
-
-## 🎬 Dashboard Video Preview
-
-**Expenses Vs Turnover page**
-
-https://github.com/user-attachments/assets/d79d0b69-207d-4692-b928-7c93031ed1e4
-
-**Expenses page**
-
-https://github.com/user-attachments/assets/52cab251-4559-4063-9bcc-d8e3bb447bbc
-
-**Incomes page**
-
-https://github.com/user-attachments/assets/d661c540-5dc9-4fa9-a235-d3cb521d3edd
 
 ## 🗂️ `account_mapping.csv`
 
