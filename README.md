@@ -23,8 +23,7 @@
   <a href="#-classification-by-account-code-never-by-name-category-or-sign">Classification</a> ·
   <a href="#-the-power-bi-model">Power BI model</a> ·
   <a href="#-setup--run">Setup &amp; Run</a> ·
-  <a href="#-limitations--next-steps">Limitations</a> ·
-  <a href="#-repo-contents">Repo Contents</a>
+  <a href="#-limitations--next-steps">Limitations</a>
 </p>
 
 
@@ -219,23 +218,6 @@ The four source workbooks are not published.
 - [ ] Build `date` as a real datetime instead of a concatenated string.
 - [ ] Automate the SAGE extraction so the model refreshes without manual exports.
 
-## 📁 Repo Contents
-
-```text
-income-statement/
-├── build_income_statement.py      # the full pipeline: parse, scale, translate
-├── account_mapping.csv            # 128 rows: Spanish account -> English name / pseudonym
-├── input/                         # the 4 SAGE exports, not published
-├── output/
-│   ├── step1_merged.csv           # 4 files in one table, one row per account per month
-│   ├── step2_scaled.csv        # amounts scaled
-│   └── income_statement.csv       # translated and pseudonymised, the model's source
-├── dashboard/
-│   ├── income_statement.pbix      # the Power BI model
-│   └── images/                    # page captures, before/after of the raw export
-└── docs/
-    ├── DASHBOARD.md               # Power BI model guide: schema, measures, KPI logic
-    └── ENGINEERING.md             # pipeline detail: parsing rules, checks, mapping
 ```
 
 ---
