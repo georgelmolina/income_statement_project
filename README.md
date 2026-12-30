@@ -206,7 +206,6 @@ The four source workbooks are not published.
 - **Amounts are scaled.** Proportions, ratios and trends are real. The euro figures are not.
 - **Monthly granularity only, and no automatic refresh.** One off extraction from SAGE.
 - **No automated tests.** The four built in checks run at execution time; nothing tests the parsing logic itself.
-- **Two of the four checks use `assert`**, so they are stripped if the script is ever run with `python -O`. They should be explicit raises like the other two. Noted, not yet changed.
 - **`date` is built as a string**, by concatenating month, day and year, rather than as a real datetime. It works because Power BI parses it, but it carries no type guarantee and is locale dependent on the way in. It should be a proper date.
 - **A missing month column raises a `KeyError` on an unhelpful line.** The script assumes all twelve Spanish month columns are present in every workbook.
 
@@ -214,7 +213,6 @@ The four source workbooks are not published.
 
 - [ ] Resolve the 763 account group split with the accountant rather than guessing.
 - [ ] Add tests for the row classification regex and the reshape step.
-- [ ] Replace the two `assert` checks with explicit raises.
 - [ ] Build `date` as a real datetime instead of a concatenated string.
 - [ ] Automate the SAGE extraction so the model refreshes without manual exports.
 
