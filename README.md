@@ -195,6 +195,7 @@ python build_income_statement.py
 `build_income_statement.py` and `account_mapping.csv` sit together, with the four SAGE exports in `input/`. File names must match the `INPUT_FILES` list at the top of the script. An `output/` folder is created with the three CSVs.
 
 The four source workbooks are not published.
+Account_mapping.csv is not published either, because its source names identify financial institutions, vehicle brands and investment funds.
 
 ## 🚧 Limitations & Next Steps
 
