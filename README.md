@@ -35,7 +35,7 @@
 
 ## 📌 Overview
 
-Four SAGE exports, one per company and year, where a **five level hierarchy lives inside a single description column**. The pipeline keeps only leaf account rows, recalculates every total instead of trusting the printed ones, reshapes twelve month columns into one row per account per month, merges the four files, translates account and category names to English, and loads the result into a Power BI star schema with EBITDA, EBIT and Net Income as explicit measures.
+Four SAGE exports, one per company and year, where a **five level hierarchy lives inside a single description column**. The pipeline keeps only leaf account rows -> reshapes twelve month columns into one row per account per month -> merges the four files -> translates account and category names to English, and loads the result into a Power BI star schema with EBITDA, EBIT and Net Income as explicit measures.
 
 **Stack:** Python 3.11+, pandas, openpyxl, Power BI (DAX, Power Query). Source system: SAGE.
 
@@ -122,7 +122,7 @@ rounded = exact_value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 Python's built in `round()` uses banker's rounding, which rounds a trailing 5 to the nearest even digit. On money that is the wrong convention: an exact result of `-528.905` becomes `-528.90` instead of the `-528.91` an accountant expects. Over 2,700 rows those cents accumulate into a visible discrepancy against the printed statement.
 
-## 🧠 Key Decisions
+## 🤖 Key Decisions.
 
 | Decision | Why / how |
 |:--|:--|
@@ -156,8 +156,6 @@ Both are correct. An expense coded account can net positive and an income coded 
 
 **Signed and absolute versions, side by side.** Summary cards use `ABS()`, because a clean positive magnitude is what a card should show. Row level tables use signed versions (`Selected Expenses (Signed)`, `Selected Incomes (Signed)`), so a finished goods inventory decrease shows as −13,100 rather than +13,100 and the row keeps its real direction.
 
-**Consequence for the reader.** The Incomes page shows a €6,328 line labelled "other finance costs". The label is inherited from the source chart of accounts and is not corrected in the mapping, because renaming eleven accounts means reprocessing and revalidating the whole model. The figures are correct, because classification never used that name in the first place.
-
 ## 📊 The Power BI model
 
 Star schema: a fact table of account × month × company, an account dimension, and a DAX calendar. Accounts are classified as expense or income by chart of accounts prefix.
@@ -178,8 +176,6 @@ Star schema: a fact table of account × month × company, an account dimension, 
 > **A deliberate design decision worth explaining: the KPI row does not react to the filters below it.**
 >
 > The top row answers "how is this company actually doing?". It is the fixed reference you compare everything against, so it has to stay still. The section below is a lens: it exists to isolate a slice of costs and look at it. If both moved together, the fixed point that makes the comparison meaningful would be gone.
->
-> The trade off is real: the two sections are built from slightly different populations, so a reader who expects them to reconcile exactly will find a small gap. That is a communication problem, to be handled with a note or a tooltip, not a calculation error.
 
 **Validation.** Total incomes minus total expenses equals net income, to the euro: €16.01M − €13.24M = €2.77M. Line percentages were checked against the original printed SAGE statement.
 
@@ -201,20 +197,17 @@ Account_mapping.csv is not published either, because its source names identify f
 
 **Known limitations**
 
-- **Known open issue in the mapping.** `account_mapping.csv` maps HORMIGONES 2025 account group 763 (investment fund gains) to the same pseudonym codes all year. The source actually switches fund codes partway through the year, January to August against September to December, so **53 rows** carry a different code and name than a literal copy of that split would. Flagged, not resolved.
+- **Known open issue in the mapping.** `account_mapping.csv` maps HORMIGONES 2025 account group 763 (investment fund gains) to the same pseudonym codes all year. The source actually switches fund codes partway through the year, January to August against September to December, so **53 rows** carry a different code and name than a literal copy of that split would. Flagged, not resolved. The codes changed because from the accountability department the records were assigned differently.
 - **"Other finance costs" reads as a cost name on the Incomes page.** Explained in full under classification above. The totals are correct; only the inherited label is misleading. Decided: documented rather than renamed, because renaming eleven accounts means reprocessing the pipeline and revalidating the model.
-- **December distorts any partial period.** Corporate tax, inventory adjustments and the bad debt write off are booked once a year, in December. January to November 2025 shows a 25.7% net margin; the full year shows 19.6%. Use full years for Net Income and read partial ranges as "before tax".
-- **Amounts are scaled.** Proportions, ratios and trends are real. The euro figures are not.
+- **December distorts any partial period.** Corporate tax, inventory adjustments and the bad debt write off are booked once a year, in December. January to November 2025 shows a 25.7% net margin; the full year shows 19.6%. Use full years for Net Income and read partial ranges as "before tax". This is a user consideration, not a real technical limitation. 
+- **Amounts are scaled.** The euro figures are not real.
 - **Monthly granularity only, and no automatic refresh.** One off extraction from SAGE.
-- **No automated tests.** The four built in checks run at execution time; nothing tests the parsing logic itself.
-- **`date` is built as a string**, by concatenating month, day and year, rather than as a real datetime. It works because Power BI parses it, but it carries no type guarantee and is locale dependent on the way in. It should be a proper date.
 - **A missing month column raises a `KeyError` on an unhelpful line.** The script assumes all twelve Spanish month columns are present in every workbook.
 
 **Next steps**
 
-- [ ] Resolve the 763 account group split with the accountant rather than guessing.
+- [ ] Explore the dashboard and get professional accountant feedback.
 - [ ] Add tests for the row classification regex and the reshape step.
-- [ ] Build `date` as a real datetime instead of a concatenated string.
 - [ ] Automate the SAGE extraction so the model refreshes without manual exports.
 
 ```
